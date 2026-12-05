@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AUTOMODO FLOW — AI Business Copilot</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0e12;--panel:#121922;--panel2:#17212b;--line:#283542;--text:#edf4f6;--muted:#93a3af;--mint:#a9e6d1;--mint2:#70c8aa;--red:#ff9999}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#1d3332 0,transparent 38%),var(--bg);color:var(--text);font:14px Inter,system-ui,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{max-width:1240px;margin:auto;padding:25px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:26px;gap:15px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:var(--mint);color:#08130f;display:grid;place-items:center;font-weight:950;font-size:23px}.brand strong{letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.4px;margin-top:4px}.status{font-size:11px;border:1px solid var(--line);border-radius:30px;padding:8px 11px;color:var(--muted)}.status i{display:inline-block;width:7px;height:7px;background:#e5bd69;border-radius:50%;margin-right:7px}.status.ready i{background:var(--mint2)}
+.hero{display:flex;justify-content:space-between;gap:20px;align-items:end;margin:25px 0}.eyebrow{color:var(--mint);font-size:10px;letter-spacing:2px;font-weight:750}.hero h1{font-size:clamp(27px,4vw,42px);letter-spacing:-1.5px;margin:9px 0}.hero p{color:var(--muted);margin:0;max-width:620px;line-height:1.6}.tag{font-size:11px;color:var(--mint);border:1px solid #36564c;border-radius:9px;padding:9px 12px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.card{background:linear-gradient(145deg,#151e27,#10171e);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}.cardhead{display:flex;gap:12px;align-items:center;margin-bottom:15px}.glyph{width:36px;height:36px;border-radius:11px;background:#20352f;color:var(--mint);display:grid;place-items:center;font-size:17px}.card h2{font-size:16px;margin:0}.cardhead p{margin:4px 0 0;color:var(--muted);font-size:11px}.field{display:flex;flex-direction:column;gap:7px;margin:12px 0}.field label{font-size:11px;color:#aab7c1}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:#0c1218;color:var(--text);padding:11px 12px;border-radius:9px;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--mint2)}textarea{min-height:105px;resize:vertical;line-height:1.5}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:1px solid var(--line);background:#202b35;color:var(--text);border-radius:9px;padding:10px 14px;font-weight:650}.btn.primary{background:var(--mint);color:#07130f;border-color:var(--mint)}.btn:disabled{opacity:.55;cursor:wait}.output{display:none;background:#0b1217;border:1px solid #30423f;border-radius:11px;padding:14px;margin-top:15px;white-space:pre-wrap;line-height:1.65;color:#dce8e7;overflow-wrap:anywhere}.output.show{display:block}.outhead{display:flex;justify-content:space-between;align-items:center;color:var(--mint);font-size:10px;letter-spacing:1.2px;margin-bottom:8px}.err{color:var(--red)}.fine{font-size:10px;color:#758692;line-height:1.6;margin-top:12px}.lower{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}.list{display:flex;flex-direction:column;gap:9px}.saved{border:1px solid var(--line);border-radius:10px;padding:11px;display:flex;justify-content:space-between;gap:12px;align-items:center}.saved b{font-size:12px}.saved small{display:block;color:var(--muted);margin-top:4px}.saved button{border:0;background:none;color:var(--mint);font-size:11px}.empty{color:#82919c;text-align:center;padding:18px 5px;font-size:12px}.footer{border-top:1px solid var(--line);margin-top:25px;padding-top:15px;color:#6f7f8b;font-size:10px;line-height:1.7}
+@media(max-width:760px){.shell{padding:17px}.grid,.lower{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.two{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}}
+</style></head>
+<body><div class="shell">
+<header><div class="brand"><div class="logo">A</div><div><strong>AUTOMODO</strong><small>WORK SMARTER. AUTOMATE MORE.</small></div></div><div class="status" id="apiStatus"><i></i><span>Checking AI connection…</span></div></header>
+<section class="hero"><div><div class="eyebrow">AUTOMODO FLOW / AI WORKSPACE</div><h1>Less busywork.<br>More business.</h1><p>Your AI copilot for handling enquiries, writing replies, planning follow-ups and turning repeat work into clear processes.</p></div><div class="tag">EARLY ACCESS · 0.2</div></section>
+
+<div class="grid">
+<section class="card"><div class="cardhead"><div class="glyph">✳</div><div><h2>AI Reply Engine</h2><p>Write contextual replies in seconds</p></div></div>
+<div class="two"><div class="field"><label>Recipient</label><input id="replyName" placeholder="e.g. Priya"></div><div class="field"><label>Tone</label><select id="replyTone"><option>Professional</option><option>Friendly</option><option>Concise</option><option>Confident</option></select></div></div>
+<div class="field"><label>What do they need? Add the enquiry and your intended response.</label><textarea id="replyContext" placeholder="A customer asked if we can deliver 50 units by Friday. We can deliver 30 by Friday and the rest next week…"></textarea></div>
+<button class="btn primary" onclick="runAI('reply',this)">Generate reply ↗</button><div class="output" id="replyOut"></div></section>
+
+<section class="card"><div class="cardhead"><div class="glyph">⌁</div><div><h2>Enquiry Intelligence</h2><p>Understand the request and decide what to do next</p></div></div>
+<div class="field"><label>Paste an enquiry or conversation</label><textarea id="enquiryContext" placeholder="Paste the customer's message, client request or sales enquiry…"></textarea></div>
+<button class="btn primary" onclick="runAI('enquiry',this)">Analyse enquiry ↗</button><div class="output" id="enquiryOut"></div></section>
+
+<section class="card"><div class="cardhead"><div class="glyph">◷</div><div><h2>Smart Follow-up</h2><p>Choose the next step without sounding pushy</p></div></div>
+<div class="two"><div class="field"><label>Contact name</label><input id="followName" placeholder="e.g. Rahul"></div><div class="field"><label>Context</label><input id="followContext" placeholder="Sent quote 3 days ago"></div></div>
+<button class="btn primary" onclick="runAI('followup',this)">Build follow-up plan ↗</button><div class="output" id="followupOut"></div></section>
+
+<section class="card"><div class="cardhead"><div class="glyph">⟳</div><div><h2>Workflow Designer</h2><p>Turn repetitive work into a repeatable process</p></div></div>
+<div class="field"><label>Describe the task you repeat</label><textarea id="workflowContext" placeholder="Every time a new order comes in, I check payment, confirm stock, send an update, prepare shipping and message the customer…"></textarea></div>
+<button class="btn primary" onclick="runAI('workflow',this)">Design workflow ↗</button><div class="output" id="workflowOut"></div></section>
+</div>
+
+<div class="lower"><section class="card"><div class="cardhead"><div class="glyph">▤</div><div><h2>Saved work</h2><p>Keep useful AI outputs on this device</p></div></div><div class="list" id="savedList"><div class="empty">Your saved drafts and workflows will appear here.</div></div></section>
+<section class="card"><div class="cardhead"><div class="glyph">⚙</div><div><h2>Connection & privacy</h2><p>Know what is active in this build</p></div></div><p style="color:var(--muted);line-height:1.7;font-size:12px">AI requests are sent from this app's server to the configured model provider. Your provider key stays on the server and is never placed in browser code. Saved items are stored in this browser only. This version does not connect to email, WhatsApp, calendars, CRMs or payment systems, and it does not send messages automatically.</p><button class="btn" onclick="checkHealth()">Check AI connection</button><p class="fine">Never paste passwords, payment card details, or highly sensitive personal information into prompts.</p></section></div>
+<div class="footer">AUTOMODO FLOW · MVP 0.2 · AI-powered draft assistance, not autonomous execution. Review all generated content before use.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let saved=JSON.parse(localStorage.getItem('automodo_saved_v1')||'[]');
+function showStatus(ok,msg){$('apiStatus').classList.toggle('ready',ok);$('apiStatus').innerHTML='<i></i><span>'+msg+'</span>'}
+async function checkHealth(){try{let r=await fetch('/api/health');let d=await r.json();showStatus(d.aiConfigured, d.aiConfigured?'AI connection ready':'AI key not configured');}catch(e){showStatus(false,'Open through the deployed Worker to connect AI')}}
+async function runAI(task,btn){let context='',name='',tone='Professional';
+if(task==='reply'){context=$('replyContext').value.trim();name=$('replyName').value.trim();tone=$('replyTone').value}
+if(task==='enquiry')context=$('enquiryContext').value.trim();
+if(task==='followup'){name=$('followName').value.trim();context=$('followContext').value.trim()}
+if(task==='workflow')context=$('workflowContext').value.trim();
+if(!context){alert('Add some context first.');return}
+let out=$(task+'Out');out.classList.add('show');out.textContent='Thinking…';btn.disabled=true;btn.textContent='Working…';
+try{let r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task,context,name,tone})});let d=await r.json();if(!r.ok)throw new Error(d.error||'AI request failed');out.textContent=d.answer;saveItem(task,d.answer);renderSaved()}
+catch(e){out.innerHTML='<span class="err">'+escapeHtml(e.message)+'</span>'; }
+finally{btn.disabled=false;btn.textContent=({reply:'Generate reply ↗',enquiry:'Analyse enquiry ↗',followup:'Build follow-up plan ↗',workflow:'Design workflow ↗'})[task]}}
+function saveItem(type,text){saved.unshift({id:Date.now(),type,text,created:new Date().toLocaleString()});saved=saved.slice(0,20);localStorage.setItem('automodo_saved_v1',JSON.stringify(saved))}
+function renderSaved(){$('savedList').innerHTML=saved.map(x=>`<div class="saved"><div><b>${escapeHtml(x.type.toUpperCase())}</b><small>${escapeHtml(x.created)}</small></div><button onclick="viewSaved(${x.id})">View</button></div>`).join('')||'<div class="empty">Your saved drafts and workflows will appear here.</div>'}
+function viewSaved(id){let x=saved.find(v=>v.id===id);if(x)alert(x.text)}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+checkHealth();renderSaved();
+</script></body></html>
